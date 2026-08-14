@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Campus Market Matchmaker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+<nav id="nav">
+  <div class="brand"><span class="dot"></span> Campus Market Matchmaker</div>
+  <div class="nav-links" id="navLinks">
+    <a href="#how" data-nav>How it works</a>
+    <a href="#demo" data-nav>Try the demo</a>
+    <a href="#features" data-nav>Features</a>
+  </div>
+  <a href="#demo" class="nav-cta">Try the demo</a>
+  <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false"><span></span></button>
+</nav>
+
+<header class="board">
+  <div class="board-inner">
+    <span class="eyebrow-note">📌 pinned for hackathon demo day</span>
+    <h1 class="hero-title">Stop <span class="underline">listing</span> textbooks.<br>Start getting <span class="underline">matched</span>.</h1>
+    <p class="hero-sub">Most campus marketplaces make you scroll and search. This one watches for you — snap a photo of what you're selling, tell it what you need, and it pins the match itself, red string and all.</p>
+    <div class="hero-ctas">
+      <a href="#demo" class="btn-primary">See it match live →</a>
+      <a href="#how" class="btn-ghost">How it works</a>
+    </div>
+  </div>
+
+  <div class="pin-cards">
+    <svg class="string-svg" viewBox="0 0 1100 260" preserveAspectRatio="none">
+      <path d="M 240 90 C 400 40, 520 220, 560 190" stroke="#b23a2e" stroke-width="2.5" fill="none" stroke-dasharray="6 5" opacity="0.85"/>
+      <path d="M 780 130 C 680 200, 620 200, 590 195" stroke="#b23a2e" stroke-width="2.5" fill="none" stroke-dasharray="6 5" opacity="0.85"/>
+    </svg>
+    <div class="pcard pcard-buyer"><div class="pin"></div>
+      <h4>Wanted · CS201</h4>
+      <p>"Need Intro to Algorithms, 3rd ed. Any condition, willing to swap notes too."</p>
+    </div>
+    <div class="pcard pcard-seller"><div class="pin"></div>
+      <h4>Listed · Auto-tagged</h4>
+      <p>Photo uploaded → AI wrote: "Algorithms 3rd ed., light highlighting, spine intact."</p>
+    </div>
+    <div class="pcard pcard-match"><div class="pin"></div>
+      <h4>🎯 92% match</h4>
+      <p>Same edition, same course code, 6 min walk from your hostel. Notified both sides.</p>
+    </div>
+  </div>
+</header>
+
+<section id="how">
+  <div class="section-inner">
+    <div class="section-head reveal">
+      <div class="section-label">Why this, not another listing app</div>
+      <h2 class="section-title">The matching happens to you, not the other way around</h2>
+      <p class="section-sub">No endless scrolling, no writing descriptions from scratch. The system does the boring part — you just show up to the pin.</p>
+    </div>
+    <div class="steps">
+      <div class="step-card reveal">
+        <span class="step-num">01</span>
+        <h3>Snap & pin</h3>
+        <p>Seller uploads a photo. AI reads condition, edition, and course code and writes the listing itself.</p>
+      </div>
+      <div class="step-card reveal">
+        <span class="step-num">02</span>
+        <h3>Say what you need</h3>
+        <p>Buyer adds one line — course code or item name — to a standing wishlist. No searching required.</p>
+      </div>
+      <div class="step-card reveal">
+        <span class="step-num">03</span>
+        <h3>Auto-matched</h3>
+        <p>Every new listing is checked against every wishlist. A real match pins both sides instantly.</p>
+      </div>
+      <div class="step-card reveal">
+        <span class="step-num">04</span>
+        <h3>Meet & confirm</h3>
+        <p>Both scan a QR code on campus to confirm the swap — no-shows and scams drop to near zero.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="demo" class="demo-section">
+  <div class="section-inner">
+    <div class="section-head reveal">
+      <div class="section-label">Live prototype</div>
+      <h2 class="section-title">Actually try the matchmaking</h2>
+      <p class="section-sub">This runs entirely in your browser as a demo of the logic — describe an item, then describe what someone's looking for, and watch it get matched against a small sample board.</p>
+    </div>
+
+    <div class="demo-grid">
+      <!-- SELLER PANEL -->
+      <div class="panel reveal">
+        <div class="panel-tag">Seller side</div>
+        <h3>List an item</h3>
+        <div class="field">
+          <label for="itemTitle">Item name</label>
+          <input id="itemTitle" type="text" placeholder="e.g. Intro to Algorithms">
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label for="courseCode">Course code</label>
+            <input id="courseCode" type="text" placeholder="e.g. CS201">
+          </div>
+          <div class="field">
+            <label for="condition">Condition</label>
+            <select id="condition">
+              <option>Like new</option>
+              <option selected>Good — light wear</option>
+              <option>Worn but usable</option>
+              <option>Heavily marked</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-error-msg" id="itemTitleError">Add an item name first.</div>
+        <button class="demo-btn" id="genBtn" onclick="generateListing()">
+          <span class="spinner"></span>
+          <span class="btn-label">✨ Generate description with AI</span>
+        </button>
+        <div class="ai-output" id="aiOutput">
+          <span class="tag">AI-written</span>
+          <span id="aiText"></span><span class="type-cursor" id="typeCursor" style="display:none;"></span>
+        </div>
+      </div>
+
+      <!-- BUYER PANEL -->
+      <div class="panel reveal">
+        <div class="panel-tag">Buyer side</div>
+        <h3>What are you looking for?</h3>
+        <div class="field">
+          <label for="wantTitle">Item or course code</label>
+          <input id="wantTitle" type="text" placeholder="e.g. CS201 or Algorithms">
+        </div>
+        <div class="field">
+          <label for="wantNote">Anything else? (optional)</label>
+          <textarea id="wantNote" placeholder="e.g. willing to swap lab notes, need it by Friday"></textarea>
+        </div>
+        <div class="field-error-msg" id="wantTitleError">Type a course code or item name first.</div>
+        <button class="demo-btn" id="matchBtn" onclick="findMatch()">
+          <span class="spinner"></span>
+          <span class="btn-label">🔍 Find my match</span>
+        </button>
+        <div class="match-result" id="matchResult"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="section-inner">
+    <div class="section-head reveal">
+      <div class="section-label">Under the hood</div>
+      <h2 class="section-title">What makes it worth building</h2>
+    </div>
+    <div class="features">
+      <div class="feature reveal">
+        <span class="ftag">CORE</span>
+        <h3>Photo → listing, automatically</h3>
+        <p>A vision model reads the cover, edition, and visible wear from one photo so sellers never type a description.</p>
+      </div>
+      <div class="feature reveal">
+        <span class="ftag">CORE</span>
+        <h3>Standing wishlists</h3>
+        <p>Buyers set a wishlist once. Every new listing is silently checked against it — matches come to them.</p>
+      </div>
+      <div class="feature reveal">
+        <span class="ftag">STRETCH</span>
+        <h3>Swap chains</h3>
+        <p>When A wants B's book and B wants C's, the system proposes a three-way swap instead of a dead end.</p>
+      </div>
+      <div class="feature reveal">
+        <span class="ftag">STRETCH</span>
+        <h3>Fair-price suggestion</h3>
+        <p>AI estimates a fair resale price from condition, edition age, and campus demand — less haggling, faster deals.</p>
+      </div>
+      <div class="feature reveal">
+        <span class="ftag">STRETCH</span>
+        <h3>Campus trust score</h3>
+        <p>College-email verification plus peer ratings so a stranger on campus still feels safe to meet.</p>
+      </div>
+      <div class="feature reveal">
+        <span class="ftag">STRETCH</span>
+        <h3>QR meetup confirm</h3>
+        <p>Both sides scan a code in person to close the deal — kills no-shows and gives a clean transaction record.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Built for hackathon demo day · <span class="mono">campus-market-matchmaker</span> · vibecoded, not vibe-searched
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+
+
+</body>
+</html>
